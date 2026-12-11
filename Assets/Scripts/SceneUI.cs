@@ -10,7 +10,6 @@ namespace RelayYard
         [SerializeField] private ScreenMode screenMode = ScreenMode.Menu;
         private GridEscape.GameController controller;
         private SceneLoader loader;
-        [SerializeField] private bool useCanvasUI;
         [SerializeField] private Text progressLabel;
         [SerializeField] private Slider musicVolumeSlider;
         [SerializeField] private Text currentTimeLabel;
@@ -79,7 +78,6 @@ namespace RelayYard
         {
             progressLabel = label;
             musicVolumeSlider = volume;
-            useCanvasUI = true;
         }
 
         public void EditorBindModernUI(Text status, Text time,
@@ -91,7 +89,6 @@ namespace RelayYard
             clearTimeLabel = clear;
             recordLabel = newRecord;
             musicVolumeSlider = null;
-            useCanvasUI = true;
         }
 #endif
     }
