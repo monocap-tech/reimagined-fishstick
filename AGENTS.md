@@ -1,0 +1,2 @@
+# Closure directive
+Only Project 3. No new research, packages or feature expansion. Official Canvas specification controls. Keep main and previous projects untouched. Do not invent runtime results, profiler metrics, screenshots or submission status. Complete verification, attach evidence, export the final documentation, verify accessible source and build, then stop. All AI-generated implementation and documentation assistance must be disclosed; student must review course policy and understand the implementation before submitting. 
