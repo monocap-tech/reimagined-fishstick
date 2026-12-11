@@ -9,7 +9,7 @@ Recovered from the user's December 6 Canvas assignment text (paraphrase; exact o
 | Decision or behavior tree, >=2 levels | GuardDecisionTree explicit Question/Leaf nodes; root range question, second return question | Inspect code, observe decisions |
 | A* grid navigation around obstacles | GridPathfinder, actual guard movement via first path step | Run logic checks and observe detour |
 | Unity Profiler screenshot and explanation | GridEscape.AStar and GridEscape.GuardDecision markers | Capture actual CPU Usage frame and explain |
-| Unity 6 LTS, error-free | Version pinned to course slide version | Import, compile, run, build |
+| Unity 6 LTS, error-free | Project 2 editor baseline 6000.6.4f1; exact required LTS compatibility unverified | Import, compile, run, build |
 | Windows or WebGL playable build | Windows build menu | Build, launch and zip entire folder |
 | Accessible source and PDF/Word documentation | Isolated repository branch; draft docs | Check access, final document with evidence |
 

@@ -7,3 +7,5 @@
 No runtime checks, profiling, build, or submission are claimed complete.
 
 Regression: verify the visible Result Title under Grid Escape Modern UI reads Caught! (red) on capture and Escaped! (cyan) on success. The former resultTitle binding pointed to the disabled legacy Canvas; fixed to active Text fileID 1479112721. No layout changes. Runtime retest pending.
+
+Closure retests: hold R through scene reload for several seconds: only one reset until release; verify new R press works. Arrow keys during play must not move UI focus; mouse reset works, pause buttons remain usable. Confirm outcome title independent of clock and guard state via actor color/Console (text label deliberately removed in user commit c594244). Disabled legacy Canvas roots removed; check visible composition against prior scene. All checks pending Unity execution.

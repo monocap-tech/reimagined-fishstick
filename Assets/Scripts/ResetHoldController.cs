@@ -23,13 +23,17 @@ namespace RelayYard
         private float heldSeconds;
         private float displayedProgress;
         private bool triggered;
+        private static bool resetConsumedUntilRelease;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetLatch() => resetConsumedUntilRelease = false;
 
         private void Awake()
         {
             board = FindAnyObjectByType<GridEscape.GameController>();
             holdAction = controls == null ? null : controls.FindAction("Gameplay/ResetHold", false);
             if (holdAction == null)
-                Debug.LogWarning("[Relay Yard] ResetHold action is missing from RelayControls.inputactions.");
+                Debug.LogWarning("[Grid Escape] ResetHold action is missing from RelayControls.inputactions.");
             if (progressRing != null)
             {
                 progressRing.type = Image.Type.Filled;
@@ -61,7 +65,10 @@ namespace RelayYard
 
         private void Update()
         {
-            bool isHolding = CanRestart() && holdAction != null && holdAction.IsPressed();
+            // The physical key state survives disabling/re-enabling the action on scene reload.
+            bool physicallyHeld = Keyboard.current != null && Keyboard.current.rKey.isPressed;
+            if (!physicallyHeld) resetConsumedUntilRelease = false;
+            bool isHolding = CanRestart() && holdAction != null && holdAction.IsPressed() && !resetConsumedUntilRelease;
             if (isHolding)
             {
                 heldSeconds += Time.unscaledDeltaTime;
@@ -69,6 +76,7 @@ namespace RelayYard
                 if (!triggered && heldSeconds >= holdSeconds)
                 {
                     triggered = true;
+                    resetConsumedUntilRelease = true;
                     if (loader != null) loader.RestartGame();
                 }
             }

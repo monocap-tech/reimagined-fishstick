@@ -17,7 +17,7 @@ namespace RelayYard
         private const string SfxMutedKey = "GridEscape.SfxMuted";
         private AudioSource musicSource;
         private AudioSource sfxSource;
-        private AudioClip jumpClip;
+
         private AudioClip relayClip;
         private AudioClip unlockClip;
         private AudioClip titleMusicClip;
@@ -76,9 +76,7 @@ namespace RelayYard
                 fallbackMusicClip = CreateMusic();
             }
 
-            // The puzzle-clear cue is a user-provided WAV imported at
-            // Assets/Resources/PuzzleClear.wav, with a synthesized fallback.
-            jumpClip = MakeTone("Jump", 0.18f, 420f, 720f);
+            // Original synthesized interaction and escape cues.
             relayClip = MakeTone("Relay", 0.28f, 600f, 980f);
             unlockClip = MakeTone("Escape", 0.6f, 310f, 720f);
 
@@ -170,7 +168,6 @@ namespace RelayYard
             PlayerPrefs.Save();
         }
 
-        public void PlayJump() => Play(jumpClip, 0.36f);
         public void PlayRelay() => Play(relayClip, 0.45f);
         public void PlayUnlock() => Play(unlockClip, 0.6f);
 

@@ -3,8 +3,7 @@ using UnityEngine.SceneManagement;
 
 namespace RelayYard
 {
-    // Midterm-style scene switching: UI calls LoadScene(string); goal uses
-    // an optional trigger, with a gate guard to prevent premature victory.
+    // Scene transitions used by the menu, gameplay and shared result screen.
     [DisallowMultipleComponent]
     public sealed class SceneLoader : MonoBehaviour
     {

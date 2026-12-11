@@ -34,6 +34,7 @@ namespace GridEscape
         [SerializeField] Material unlitMaterial;
         public GuardState State => brain == null ? GuardState.Patrol : brain.State;
         public string Result => result;
+        public static string LastOutcome { get; private set; } = "";
 
         void Start()
         {
@@ -98,6 +99,7 @@ namespace GridEscape
             player = playerStart; guard = guardStart;
             brain = new GuardBrain(Patrol);
             result = "";
+            LastOutcome = "";
             nextPlayer = Time.time; nextGuard = Time.time + .4f;
             RefreshActors();
         }
@@ -149,6 +151,7 @@ namespace GridEscape
             else if (player == exit) result = "ESCAPED";
             if (result.Length != 0)
             {
+                LastOutcome = result;
                 RelayYard.RelayRunClock.Active?.CompleteAttempt(result == "ESCAPED");
                 if (result == "ESCAPED") RelayYard.AudioDirector.Instance?.PlayUnlock();
                 RelayYard.SceneLoader.LoadResult();

@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 namespace RelayYard
 {
     /// <summary>
-    /// Assignment 6 / Project 1 pause pattern adapted for Relay Yard.
+    /// Assignment 6 / Project 1 pause pattern ported from Relay Yard.
     /// Escape remains readable during Time.timeScale = 0 because Update continues.
     /// </summary>
     [DisallowMultipleComponent]
@@ -29,10 +30,19 @@ namespace RelayYard
                 pauseAction = gameplay == null ? null : gameplay.FindAction("Pause", false);
             }
             if (pauseAction == null)
-                Debug.LogWarning("[Relay Yard] Pause Input Action missing; check RelayControls.inputactions.");
+                Debug.LogWarning("[Grid Escape] Pause Input Action missing; check RelayControls.inputactions.");
         }
 
         private void OnEnable() => pauseAction?.Enable();
+
+        private void Start() => SetUiNavigation(false);
+
+        private static void SetUiNavigation(bool enabled)
+        {
+            if (EventSystem.current == null) return;
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.sendNavigationEvents = enabled;
+        }
 
         private void Update()
         {
@@ -50,6 +60,7 @@ namespace RelayYard
         {
             if (isPaused) return;
             isPaused = true;
+            SetUiNavigation(true);
             Time.timeScale = 0f;
             if (pausePanel != null) pausePanel.SetActive(true);
         }
@@ -58,11 +69,12 @@ namespace RelayYard
         {
             if (audioSettings != null) audioSettings.Close();
             isPaused = false;
+            SetUiNavigation(false);
             Time.timeScale = 1f;
             if (pausePanel != null) pausePanel.SetActive(false);
         }
 
-        public void RestartPuzzle()
+        public void RestartAttempt()
         {
             Resume();
             if (sceneLoader != null) sceneLoader.RestartGame();
