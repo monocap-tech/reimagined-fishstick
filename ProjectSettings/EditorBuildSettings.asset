@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/GridEscape.unity
-    guid: 38600000000000000000000000000004
+    path: Assets/Scenes/MainMenu.unity
+    guid: d48fb17f481a4ee4d959b61b2bf3d1bd
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 02775f85d2788284ea143d7b01d6c579
+  - enabled: 1
+    path: Assets/Scenes/Win.unity
+    guid: 575e1dc8644c86d448edbdfc3ca3dc59
   m_configObjects: {}

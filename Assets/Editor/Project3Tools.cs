@@ -7,7 +7,7 @@ using UnityEngine;
 
 public static class Project3Tools
 {
-    const string Scene = "Assets/Scenes/GridEscape.unity";
+    static readonly string[] Scenes = { "Assets/Scenes/MainMenu.unity", "Assets/Scenes/Game.unity", "Assets/Scenes/Win.unity" };
     static void Require(bool value, string message) { if (!value) throw new Exception(message); }
 
     [MenuItem("Project 3/Run Logic Checks")]
@@ -40,10 +40,13 @@ public static class Project3Tools
     {
         Check();
         Directory.CreateDirectory("Builds/Windows");
-        var report = BuildPipeline.BuildPlayer(new[]{Scene},"Builds/Windows/GridEscape.exe",
+        var report = BuildPipeline.BuildPlayer(Scenes,"Builds/Windows/GridEscape.exe",
             BuildTarget.StandaloneWindows64,BuildOptions.None);
         if (report.summary.result != BuildResult.Succeeded)
             throw new Exception("Build failed: "+report.summary.result);
+        Directory.CreateDirectory("Builds/Windows/licenses");
+        File.Copy("licenses/DotGothic16-OFL.txt","Builds/Windows/licenses/DotGothic16-OFL.txt",true);
+        File.Copy("THIRD_PARTY_NOTICES.md","Builds/Windows/THIRD_PARTY_NOTICES.md",true);
         Debug.Log("Build succeeded: "+report.summary.outputPath);
     }
 }

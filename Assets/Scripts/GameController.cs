@@ -31,12 +31,9 @@ namespace GridEscape
         List<Vector2Int> shownPath;
         float nextPlayer, nextGuard;
         string result = "";
-        GridEscapeUI ui;
-        bool paused, started;
-        public GuardState State => brain.State;
+        [SerializeField] Material unlitMaterial;
+        public GuardState State => brain == null ? GuardState.Patrol : brain.State;
         public string Result => result;
-        public bool Paused => paused;
-        public bool Started => started;
 
         void Start()
         {
@@ -61,18 +58,15 @@ namespace GridEscape
             playerVisual = MakeTile("Player",playerStart,new Color32(57,174,255,255),2,.69f);
             guardVisual = MakeTile("Guard",guardStart,Color.yellow,2,.69f);
 
-            var cam = new GameObject("Main Camera");
-            cam.transform.SetParent(transform);
-            cam.tag = "MainCamera";
-            view = cam.AddComponent<Camera>();
+            view = Camera.main;
+            if (view == null) { Debug.LogError("Game camera missing"); enabled=false; return; }
             view.orthographic = true;
             view.clearFlags = CameraClearFlags.SolidColor;
             view.backgroundColor = new Color32(15,23,35,255);
-            cam.transform.position = new Vector3((w-1)*.5f,(h-1)*.5f,-10);
+            view.transform.position = new Vector3((w-1)*.5f,(h-1)*.5f,-10);
+            view.transform.rotation = Quaternion.identity;
             FitCamera();
             ResetRun();
-            ui = gameObject.AddComponent<GridEscapeUI>();
-            ui.Initialize(this);
         }
 
         SpriteRenderer MakeTile(string label, Vector2Int p, Color color, int order, float size)
@@ -83,12 +77,13 @@ namespace GridEscape
             go.transform.localScale = new Vector3(size,size,1);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = square; sr.color = color; sr.sortingOrder = order;
+            if (unlitMaterial != null) sr.sharedMaterial = unlitMaterial;
             return sr;
         }
 
         void FitCamera()
         {
-            if (view != null) view.orthographicSize = Mathf.Max((Map.Length+3f)/2f,(Map[0].Length+1f)/(2f*Mathf.Max(.01f,view.aspect)));
+            if (view != null) view.orthographicSize = Mathf.Max((Map.Length+4f)/2f,(Map[0].Length+1f)/(2f*Mathf.Max(.01f,view.aspect)));
         }
         void ClearPath()
         {
@@ -99,7 +94,6 @@ namespace GridEscape
         public void ResetRun()
         {
             Time.timeScale = 1f;
-            paused = false;
             ClearPath();
             player = playerStart; guard = guardStart;
             brain = new GuardBrain(Patrol);
@@ -108,31 +102,22 @@ namespace GridEscape
             RefreshActors();
         }
 
-        public void StartRun() { started = true; ResetRun(); }
-        public void ShowMenu() { ResetRun(); started = false; }
-        public void TogglePause()
-        {
-            if (!started || result.Length != 0) return;
-            paused = !paused;
-            Time.timeScale = paused ? 0f : 1f;
-        }
-        public void Quit() { Application.Quit(); }
-
         void Update()
         {
             if (grid == null) return;
             FitCamera();
-            if (!started) return;
-            if (Input.GetKeyDown(KeyCode.Escape)) { TogglePause(); return; }
-            if (Input.GetKeyDown(KeyCode.R)) { ResetRun(); return; }
-            if (paused || result.Length != 0) return;
+            if (Time.timeScale == 0f || result.Length != 0) return;
             if (Time.time >= nextPlayer)
             {
                 Vector2Int d = Vector2Int.zero;
-                if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) d=Vector2Int.up;
-                else if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) d=Vector2Int.down;
-                else if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) d=Vector2Int.left;
-                else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) d=Vector2Int.right;
+                var kb = UnityEngine.InputSystem.Keyboard.current;
+                if (kb != null)
+                {
+                    if (kb.wKey.isPressed || kb.upArrowKey.isPressed) d=Vector2Int.up;
+                    else if (kb.sKey.isPressed || kb.downArrowKey.isPressed) d=Vector2Int.down;
+                    else if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) d=Vector2Int.left;
+                    else if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) d=Vector2Int.right;
+                }
                 if (d != Vector2Int.zero)
                 {
                     nextPlayer = Time.time+.13f;
@@ -159,8 +144,15 @@ namespace GridEscape
 
         void CheckOutcome()
         {
+            if (result.Length != 0) return;
             if (player == guard) result = "CAUGHT";
             else if (player == exit) result = "ESCAPED";
+            if (result.Length != 0)
+            {
+                RelayYard.RelayRunClock.Active?.CompleteAttempt(result == "ESCAPED");
+                if (result == "ESCAPED") RelayYard.AudioDirector.Instance?.PlayUnlock();
+                RelayYard.SceneLoader.LoadResult();
+            }
         }
         void RefreshActors()
         {

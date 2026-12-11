@@ -1,13 +1,24 @@
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
-/[Bb]uilds/
-/[Mm]emoryCaptures/
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
 .vs/
 .idea/
+.vscode/
 *.csproj
 *.sln
+*.slnx
 *.user
+*.pidb
+*.booproj
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
 .DS_Store
+# Keep Unity .meta, scenes, assets, and source controlled.
