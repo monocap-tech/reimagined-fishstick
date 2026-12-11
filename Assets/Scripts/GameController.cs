@@ -31,6 +31,12 @@ namespace GridEscape
         List<Vector2Int> shownPath;
         float nextPlayer, nextGuard;
         string result = "";
+        GridEscapeUI ui;
+        bool paused, started;
+        public GuardState State => brain.State;
+        public string Result => result;
+        public bool Paused => paused;
+        public bool Started => started;
 
         void Start()
         {
@@ -65,6 +71,8 @@ namespace GridEscape
             cam.transform.position = new Vector3((w-1)*.5f,(h-1)*.5f,-10);
             FitCamera();
             ResetRun();
+            ui = gameObject.AddComponent<GridEscapeUI>();
+            ui.Initialize(this);
         }
 
         SpriteRenderer MakeTile(string label, Vector2Int p, Color color, int order, float size)
@@ -88,8 +96,10 @@ namespace GridEscape
                 foreach (var p in shownPath) tiles[p.x,p.y].color = p==exit ? ExitColor : Floor;
             shownPath = null;
         }
-        void ResetRun()
+        public void ResetRun()
         {
+            Time.timeScale = 1f;
+            paused = false;
             ClearPath();
             player = playerStart; guard = guardStart;
             brain = new GuardBrain(Patrol);
@@ -98,12 +108,24 @@ namespace GridEscape
             RefreshActors();
         }
 
+        public void StartRun() { started = true; ResetRun(); }
+        public void ShowMenu() { ResetRun(); started = false; }
+        public void TogglePause()
+        {
+            if (!started || result.Length != 0) return;
+            paused = !paused;
+            Time.timeScale = paused ? 0f : 1f;
+        }
+        public void Quit() { Application.Quit(); }
+
         void Update()
         {
             if (grid == null) return;
             FitCamera();
+            if (!started) return;
+            if (Input.GetKeyDown(KeyCode.Escape)) { TogglePause(); return; }
             if (Input.GetKeyDown(KeyCode.R)) { ResetRun(); return; }
-            if (result.Length != 0) return;
+            if (paused || result.Length != 0) return;
             if (Time.time >= nextPlayer)
             {
                 Vector2Int d = Vector2Int.zero;
@@ -148,17 +170,9 @@ namespace GridEscape
                 brain.State==GuardState.Return ? new Color32(227,180,92,255) : new Color32(255,145,56,255);
         }
 
-        void OnGUI()
-        {
-            if (brain == null) return;
-            var style = new GUIStyle(GUI.skin.label) { fontSize = Mathf.Clamp(Screen.height/35,14,30), alignment = TextAnchor.MiddleCenter };
-            style.normal.textColor = Color.white;
-            GUI.Label(new Rect(0,5,Screen.width,style.fontSize*2),"GRID ESCAPE  |  Guard: "+brain.State,style);
-            GUI.Label(new Rect(0,Screen.height-style.fontSize*2-5,Screen.width,style.fontSize*2),
-                result.Length == 0 ? "WASD / arrows  |  Reach green  |  Avoid guard  |  R restart" : result+"  —  Press R to restart",style);
-        }
         void OnDestroy()
         {
+            Time.timeScale = 1f;
             if (square != null) Destroy(square);
             if (texture != null) Destroy(texture);
         }
