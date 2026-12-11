@@ -27,6 +27,7 @@ namespace RelayYard
                 controller = FindAnyObjectByType<GridEscape.GameController>();
             if (musicVolumeSlider != null && AudioDirector.Instance != null)
                 musicVolumeSlider.SetValueWithoutNotify(AudioDirector.Instance.MusicVolume);
+            if (screenMode == ScreenMode.Win) Update();
         }
 
         private void Update()
@@ -49,7 +50,13 @@ namespace RelayYard
             }
             else if (screenMode == ScreenMode.Win)
             {
-                if (resultTitle != null) resultTitle.text = RelayRunClock.LastWon ? "ESCAPED" : "CAUGHT";
+                if (resultTitle != null)
+                {
+                    resultTitle.text = !RelayRunClock.HasLastAttempt ? "RESULT" : RelayRunClock.LastWon ? "Escaped!" : "Caught!";
+                    resultTitle.color = !RelayRunClock.HasLastAttempt || RelayRunClock.LastWon
+                        ? new Color(.32f, .8f, .82f, 1f)
+                        : new Color(1f, .45f, .35f, 1f);
+                }
                 if (resultMessage != null) resultMessage.text = RelayRunClock.LastWon ? "You reached the exit." : "The guard caught you. Try again.";
                 if (clearTimeLabel != null)
                     clearTimeLabel.text = RelayRunClock.HasLastAttempt

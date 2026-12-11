@@ -5,3 +5,5 @@
 4. Window > Analysis > Profiler > CPU Usage, Record Play Mode while guard moves. Select guard-update frame; inspect GridEscape.AStar under PlayerLoop, record frame time, marker time, Calls, GC Alloc, capture real screenshot. Explain measurements in final Word/PDF.
 5. Project 3 > Build Windows. Launch executable, verify menu/game/results and settings. ZIP full folder with notices/license. Source link and completed document go to Canvas.
 No runtime checks, profiling, build, or submission are claimed complete.
+
+Regression: verify the visible Result Title under Grid Escape Modern UI reads Caught! (red) on capture and Escaped! (cyan) on success. The former resultTitle binding pointed to the disabled legacy Canvas; fixed to active Text fileID 1479112721. No layout changes. Runtime retest pending.

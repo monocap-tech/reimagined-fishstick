@@ -1032,7 +1032,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: You reached the exit.
+  m_Text: Attempt complete.
 --- !u!222 &145013927
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1759,7 +1759,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: ESCAPED
+  m_Text: ATTEMPT COMPLETE
 --- !u!222 &808609877
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2632,7 +2632,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Escaped!
+  m_Text: Attempt complete
 --- !u!222 &1479112722
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2931,8 +2931,8 @@ MonoBehaviour:
   bestTimeLabel: {fileID: 1748262669}
   clearTimeLabel: {fileID: 170017238}
   recordLabel: {fileID: 993289268}
-  resultTitle: {fileID: 808609876}
-  resultMessage: {fileID: 145013926}
+  resultTitle: {fileID: 1479112721}
+  resultMessage: {fileID: 0}
 --- !u!114 &1679636789
 MonoBehaviour:
   m_ObjectHideFlags: 0
